@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazide Tech | Tecnologia para educação em saúde</title>
+<meta name="description" content="A Nazide Tech desenvolve e fabrica simuladores e realidade mista para a educação em saúde. Conheça o Nazide Pressus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0F2A43; --dark-2:#14324F; --line-dark:rgba(255,255,255,.10);
+  --bg:#FFFFFF; --bg-alt:#F2F5F8; --line:#DDE3EA;
+  --ink:#1E2B38; --ink-2:#4A4A4A; --muted:#6C7785; --on-dark:#E8EDF3; --on-dark-2:#9AA8B8;
+  --accent:#2E7FA1; --accent-2:#246985; --cyan:#7CC4DE; --pink:#C9207F;
+  --display:Lato,system-ui,sans-serif; --body:Lato,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.narrow{max-width:860px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em;margin:0}
+h3{font-weight:700}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.12;font-weight:300}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.18;font-weight:300}
+h3{font-size:22px;line-height:1.25}
+p{margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.dark .kicker{color:var(--on-dark-2)}
+.kicker{display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--pink);border-radius:2px}
+.head.center .kicker::before,.question .kicker::before{display:none}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:640px}
+.dark .lead{color:var(--on-dark-2)}
+section{position:relative;scroll-margin-top:64px}
+.pad{padding:128px 0}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark h2,.dark h3{color:#fff}
+.alt{background:var(--bg-alt)}
+.head{display:grid;gap:18px;margin-bottom:64px}
+.head.center{text-align:center;justify-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:15px;text-decoration:none;padding:15px 26px;border-radius:4px;border:0;cursor:pointer;transition:background .2s,transform .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-2);transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#EEF1F4}
+.btn-line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-line:hover{border-color:#fff}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#1C2836}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:40;background:#fff;border-bottom:1px solid var(--line);color:var(--ink)}
+header.solid{background:rgba(247,248,250,.82);backdrop-filter:blur(14px) saturate(160%);border-color:var(--line);color:var(--ink)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px}
+.links{display:flex;gap:30px;font-size:14.5px;font-weight:500}
+.links a{text-decoration:none;opacity:.82}
+.links a:hover{opacity:1}
+.nav .btn{padding:10px 18px;font-size:14px}
+.nav .btn-dark{background:var(--accent)}.nav .btn-dark:hover{background:var(--accent-2)}
+
+.burger{display:none;background:none;border:0;color:inherit;padding:6px;cursor:pointer}
+.burger svg{width:24px;height:24px}
+
+/* hero */
+.hero{min-height:min(72svh,680px);display:flex;align-items:center;color:var(--ink);overflow:hidden;background:#DDE5EC;margin-top:68px}
+.hero-media{position:absolute;inset:0;background:
+  linear-gradient(180deg,#F2F5F8 0%,#E8EEF3 100%)}
+.hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero-photo{width:100%;aspect-ratio:4/5;max-height:640px;object-fit:cover;object-position:50% 40%;border-radius:6px;box-shadow:0 40px 80px -40px rgba(15,42,67,.45);animation:cardIn 1.1s .4s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:1000px){.hero-split{grid-template-columns:1fr;gap:36px}.hero-photo{aspect-ratio:4/3}}
+.hero-media::after{content:none}
+.hero .wrap{position:relative;width:100%;padding-top:60px;padding-bottom:60px}
+.hero-card{max-width:820px;display:grid;gap:24px}
+.hero h1{font-size:clamp(38px,5.4vw,68px)}
+.hero .kicker{color:var(--accent)}
+.hero h1{max-width:980px}
+.hero .lead{color:var(--ink-2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+/* proof bar */
+.proof{border-bottom:1px solid var(--line);background:var(--bg)}
+.proof .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.proof div{padding:30px 18px;border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.proof span{font-size:13.5px;color:var(--muted)}
+
+/* product video */
+.media-frame{aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line-dark);background:radial-gradient(800px 400px at 50% 40%,#1E2B3A,#0F1823);display:grid;place-items:center;position:relative;overflow:hidden}
+.play{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.play svg{width:30px;height:30px;margin-left:4px;color:#fff}
+.media-frame small{position:absolute;bottom:18px;left:22px;color:var(--on-dark-2);font-size:13px}
+
+/* fronts */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px 1.1fr 1.4fr 160px;gap:32px;align-items:baseline;padding:40px 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:var(--display);font-size:15px;color:var(--muted);font-weight:500}
+.row h3{font-size:26px;font-weight:400}
+.row p{color:var(--ink-2)}
+.status{font-size:13px;font-weight:600;text-align:right;color:var(--muted)}
+.status.live{color:var(--pink)}
+
+/* pressus feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.img-slot{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#DDE3EA,#C9D2DC);display:grid;place-items:center;text-align:center;color:#5A6878;font-size:14px;padding:30px}
+.img-slot b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin-bottom:6px}
+.spec{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.spec b{font-weight:600}
+.spec span{color:var(--ink-2)}
+
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.triad > div{background:var(--bg-alt);padding:40px 34px;display:grid;gap:14px;align-content:start}
+.triad .big{font-family:var(--display);font-size:56px;font-weight:300;color:var(--accent);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.triad p{color:var(--ink-2)}
+
+/* question */
+.question{text-align:center}
+.question .stat{font-family:var(--display);font-size:clamp(84px,13vw,168px);font-weight:300;line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#8FA3B8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.question .stat-cap{margin-top:18px;color:var(--on-dark-2)}
+.question .src{margin-top:8px;font-size:12.5px;color:#6E7D8E}
+.question .copy{margin:56px auto 0;max-width:760px;display:grid;gap:18px;color:var(--on-dark-2);font-size:18px}
+.question .copy strong{color:#fff;font-weight:600}
+
+/* unifor */
+.campus{aspect-ratio:16/10;border-radius:6px;background:linear-gradient(160deg,#D7DEE6,#BCC7D3);display:grid;place-items:center;color:#5A6878;font-size:14px;text-align:center;padding:30px}
+.campus b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin-bottom:6px}
+.facts{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px 36px}
+.facts div{display:grid;gap:4px}
+.facts b{font-family:var(--display);font-size:19px;font-weight:600}
+.facts span{color:var(--ink-2);font-size:15px}
+
+/* founders */
+.founders{background:linear-gradient(180deg,var(--bg) 0,var(--dark) 140px);padding-top:220px}
+.founder-card{border:1px solid var(--line-dark);border-radius:6px;padding:56px;background:linear-gradient(135deg,rgba(46,127,161,.28),rgba(124,196,222,.06) 60%,transparent);display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.benefits{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.benefits li{display:flex;gap:14px;align-items:flex-start;color:var(--on-dark)}
+.benefits svg{flex:0 0 20px;width:20px;height:20px;color:var(--cyan);margin-top:3px}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.aud article{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:36px 32px;display:grid;gap:16px;align-content:start}
+.aud .who{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.aud ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--ink-2);font-size:15.5px}
+.aud li{padding-left:18px;position:relative}
+.aud li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1.5px;background:var(--ink)}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:26px 0;font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;margin-top:2px}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .2s}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+details[open] summary i{border-color:var(--pink)}
+details[open] summary i::before{background:var(--pink)}
+details p{padding:0 56px 30px 0;color:var(--ink-2)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+.channels{margin-top:36px;display:grid;gap:16px;color:var(--on-dark-2)}
+.channels a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+form{background:#fff;color:var(--ink);border-radius:6px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:15.5px;color:var(--ink);padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1}
+.fine{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+
+footer{background:var(--bg);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:30px;padding-bottom:30px}
+footer a{text-decoration:none;color:var(--ink-2)}
+
+/* sticky bar */
+.bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:39;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 40px -20px rgba(12,19,28,.45);transition:transform .35s ease;font-size:14px;font-weight:500;color:var(--ink-2)}
+.bar.show{transform:translate(-50%,0)}
+.bar .btn{padding:11px 18px;font-size:14px}
+
+.about-top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:48px}
+.about-photo{display:block;width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%;border-radius:6px;box-shadow:0 40px 80px -48px rgba(15,42,67,.5)}
+.facts-4{grid-template-columns:repeat(4,1fr);margin-top:44px}
+@media (max-width:1000px){.about-top{grid-template-columns:1fr;gap:20px}.facts-4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.facts-4{grid-template-columns:1fr}}
+/* ===== motion ===== */
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{width:0}to{width:22px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-media{animation:heroZoom 9s cubic-bezier(.2,.6,.2,1) both}
+.hero-card{animation:cardIn 1s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero-card > *{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-card > *:nth-child(1){animation-delay:.55s}
+.hero-card > *:nth-child(2){animation-delay:.7s}
+.hero-card > *:nth-child(3){animation-delay:.85s}
+.hero-card > *:nth-child(4){animation-delay:1s}
+.hero-card .kicker::before{animation:lineGrow .6s .9s ease both}
+.proof div{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.proof.in div{opacity:1;transform:none}
+.proof.in div:nth-child(2){transition-delay:.08s}.proof.in div:nth-child(3){transition-delay:.16s}.proof.in div:nth-child(4){transition-delay:.24s}.proof.in div:nth-child(5){transition-delay:.32s}
+.play{animation:pulse 2.4s ease-out infinite}
+.media-frame:hover .play{transform:scale(1.06)}
+.play{transition:transform .3s ease}
+.row{transition:background .3s ease,padding .3s ease}
+.row:hover{background:linear-gradient(90deg,rgba(46,127,161,.05),transparent 70%)}
+.row h3{transition:color .3s ease,transform .3s ease}
+.row:hover h3{color:var(--accent);transform:translateX(6px)}
+.img-slot,.campus{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+.img-slot:hover,.campus:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(15,42,67,.45)}
+.aud article{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.aud article:hover{transform:translateY(-4px);border-color:#C8D3DE;box-shadow:0 26px 50px -34px rgba(15,42,67,.4)}
+.triad > div{transition:background .35s ease}
+.triad > div:hover{background:#fff}
+.btn-accent,.nav .btn-dark{position:relative;overflow:hidden}
+.btn-accent::after,.nav .btn-dark::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn-accent:hover::after,.nav .btn-dark:hover::after{transform:translateX(120%)}
+header{transition:box-shadow .3s ease}
+header.shadow{box-shadow:0 8px 24px -18px rgba(15,42,67,.35)}
+.stagger > .reveal:nth-child(2){transition-delay:.1s}
+.stagger > .reveal:nth-child(3){transition-delay:.2s}
+.stagger > .reveal:nth-child(4){transition-delay:.3s}
+.stagger > .reveal:nth-child(5){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .hero-media,.hero-card,.hero-card > *,.hero-card .kicker::before,.play{animation:none}
+  .proof div{opacity:1;transform:none;transition:none}
+  .row:hover h3,.img-slot:hover,.campus:hover,.aud article:hover{transform:none}
+}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  .links{display:none}
+  .burger{display:block}
+  .links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:18px;padding:22px 28px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+  .proof .wrap{grid-template-columns:1fr 1fr}
+  .proof div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .row{grid-template-columns:1fr;gap:10px}
+  .status{text-align:left}
+  .split,.contact-grid,.founder-card{grid-template-columns:1fr;gap:48px}
+  .triad,.aud{grid-template-columns:1fr}
+  .pad{padding:96px 0}
+  .founder-card{padding:36px}
+  .hero-media::after{content:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav .btn{display:none}
+  form{grid-template-columns:1fr;padding:26px}
+  .facts{grid-template-columns:1fr}
+  .bar span{display:none}
+  .bar{padding:6px}
+  details p{padding-right:0}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nazide Tech, início"><img src="assets/logo.png" alt="Nazide Tech — Simuladores e tecnologia" width="112" height="48" style="height:48px;width:auto"></a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#frentes">O que fazemos</a>
+      <a href="#pressus">Nazide Pressus</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#unifor">Sobre</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a class="btn btn-dark" href="#contato">Agendar demonstração</a>
+      <button class="burger" aria-label="Abrir menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-media" aria-hidden="true"></div>
+  <div class="wrap">
+   <div class="hero-card">
+    <span class="kicker">Lançamento · Nazide Pressus</span>
+    <h1>Tecnologia que transforma a educação em saúde.</h1>
+    <p class="lead">Simuladores e realidade mista para ensinar saúde com mais prática, mais clareza e mais segurança.</p>
+    <div class="ctas">
+      <a class="btn btn-accent" href="#contato">Agendar demonstração <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-light" style="border:1px solid var(--line)" href="#pressus">Conhecer o Nazide Pressus</a>
+      </div>
+   </div>
+  </div>
+</section>
+
+<section class="proof reveal-proof" aria-label="Apoio e reconhecimento">
+  <div class="wrap">
+    <div><b>FINEP</b><span>Programa TECNOVA III</span></div>
+    <div><b>FUNCAP</b><span>Inova Fit</span></div>
+    <div><b>Unifor</b><span>Parque Tecnológico</span></div>
+    <div><b>Prêmio 3M</b><span>25 Mulheres na Ciência</span></div>
+    <div><b>Patente</b><span>Depositada no INPI</span></div>
+  </div>
+</section>
+
+<section class="pad dark" id="video">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="kicker">Nazide Pressus em ação</span>
+      <h2 class="narrow">Em poucos minutos, veja como o treino muda quando o toque pode ser medido.</h2>
+    </div>
+    <div class="media-frame reveal"><video controls preload="metadata" playsinline poster="assets/hero.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#0F1823"><source src="assets/video-pressus.mp4" type="video/mp4">Seu navegador não reproduz vídeo.</video></div>
+  </div>
+</section>
+
+<section class="pad" id="frentes">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">O que fazemos</span>
+      <h2 class="narrow">Educação em saúde, do projeto à fabricação.</h2>
+    </div>
+    <div class="rows stagger">
+      <div class="row reveal"><span class="n">01</span><h3>Formação profissional</h3><p>Simuladores e realidade mista para estudantes e profissionais de saúde treinarem com segurança e medida objetiva.</p><span class="status live">Nazide Pressus · disponível</span></div>
+      <div class="row reveal"><span class="n">02</span><h3>Projetos sob medida</h3><p>Desenvolvimento e fabricação de simuladores e soluções educacionais para necessidades específicas de cada instituição.</p><span class="status">Sob projeto</span></div>
+    </div>  </div>
+</section>
+
+<section class="pad alt" id="pressus">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">Produto em destaque</span>
+      <h2 style="margin-top:18px">Nazide Pressus</h2>
+      <p class="lead" style="margin-top:18px">Simulador ciberfísico do assoalho pélvico feminino, integrado à realidade mista. O profissional treina a avaliação com medida em tempo real, sem expor a paciente.</p>
+      <ul class="spec">
+        <li><b>Simulador com sensores</b><span>Pressão e contração do assoalho pélvico em tempo real</span></li>
+        <li><b>Realidade mista</b><span>Óculos que mostram a anatomia por dentro durante o treino</span></li>
+        <li><b>Software</b><span>Casos clínicos de gestação, pós-parto, disfunções sexuais e dor pélvica</span></li>
+        <li><b>Treinamento</b><span>Capacitação dos instrutores da instituição</span></li>
+        <li><b>Garantia e suporte</b><span>12 meses de garantia e manutenção</span></li>
+      </ul>
+      <div style="margin-top:36px"><a class="btn btn-dark" href="#contato">Solicitar proposta</a></div>
+    </div>
+    <img class="img-slot reveal" src="assets/hero.jpg" alt="Nazide Pressus e óculos de realidade mista expostos no Parque Tecnológico da Unifor" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:0% center;padding:0">
+  </div>
+</section>
+
+<section class="pad alt" style="padding-top:0">
+  <div class="wrap">
+    <div class="triad reveal">
+      <div><span class="big">Mais</span><h3>prática</h3><p>O profissional repete o procedimento quantas vezes precisar, sem constrangimento e sem paciente.</p></div>
+      <div><span class="big">Mais</span><h3>precisão</h3><p>Pressão e contração viram números: o instrutor vê o que antes só se percebia pelo toque.</p></div>
+      <div><span class="big">Menos</span><h3>risco</h3><p>A paciente recebe um profissional que já treinou, e não alguém aprendendo nela.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark question" id="desafio">
+  <div class="wrap">
+    <span class="kicker reveal">O tamanho do desafio</span>
+    <div class="reveal" style="margin-top:26px">
+      <div class="stat" data-count="200" data-suffix=" mi">200 mi</div>
+      <p class="stat-cap">de pessoas vivem com incontinência urinária no mundo.</p>
+      <p class="src">Fonte: Organização Mundial da Saúde (OMS)</p>
+    </div>
+    <div class="copy reveal">
+      <h2 style="color:#fff">Quanto custa formar sem simular?</h2>
+      <p>Avaliações íntimas ainda são aprendidas direto na paciente. Sem medida objetiva, o erro passa despercebido e vira <strong>diagnóstico tardio, tratamento mais longo e mais custo</strong> para o sistema de saúde.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="unifor">
+  <div class="wrap">
+    <div class="about-top reveal">
+      <div>
+        <span class="kicker">Quem somos</span>
+        <h2 style="margin-top:18px">Inovação nascida no Parque Tecnológico da Unifor.</h2>
+      </div>
+      <p class="lead">A Nazide Tech foi fundada pela fisioterapeuta em saúde da mulher Dra. Verlaine Alencar, a partir do que via todos os dias no atendimento: falta educação em saúde, tanto na formação de quem cuida quanto na informação que chega a quem é cuidado.</p>
+    </div>
+    <img class="about-photo reveal" src="assets/quem-somos.jpg" alt="Apresentação do Nazide Pressus no Parque Tecnológico da Unifor">
+    <div class="facts facts-4 reveal">
+      <div><b>FINEP e FUNCAP</b><span>Projetos de inovação aprovados e em execução</span></div>
+      <div><b>Patente depositada</b><span>Simulador de pressão e contração do assoalho pélvico</span></div>
+      <div><b>Prêmio 3M</b><span>25 Mulheres na Ciência</span></div>
+      <div><b>Fortaleza, Ceará</b><span>CNPJ 49.893.841/0001-64</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark founders pad" id="parceiros">
+  <div class="wrap">
+    <div class="founder-card reveal">
+      <div>
+        <span class="kicker" style="color:var(--cyan)">Programa Parceiros Fundadores</span>
+        <h2 style="margin-top:18px">As primeiras instituições definem o padrão.</h2>
+        <p class="lead" style="margin-top:18px">Instituições que adotam o Nazide Pressus nesta fase participam da construção do padrão de ensino em saúde pélvica no país.</p>
+        <div style="margin-top:32px"><a class="btn btn-accent" href="#contato">Quero ser parceiro fundador</a></div>
+      </div>
+      <ul class="benefits">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treinamento presencial na instituição</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Certificação conjunta dos profissionais treinados</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Relatórios periódicos de desempenho</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Participação em publicação científica</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte e atualizações estendidos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="para-quem">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Para quem</span>
+      <h2 class="narrow">Para quem ensina e para quem aprende saúde.</h2>
+    </div>
+    <div class="aud stagger">
+      <article class="reveal"><span class="who">Universidades</span><h3>Mais prática, com avaliação objetiva.</h3><ul><li>Laboratório de simulação em saúde da mulher</li><li>Treino repetível, sem constrangimento</li><li>Desempenho do estudante medido e registrado</li></ul></article>
+      <article class="reveal"><span class="who">Operadoras e hospitais</span><h3>Qualidade assistencial e menor custo.</h3><ul><li>Educação continuada das equipes</li><li>Dados para acreditação e qualidade</li><li>Orientação de pacientes com recursos imersivos</li></ul></article>
+      <article class="reveal"><span class="who">Gestão pública</span><h3>Educação em saúde que chega à população.</h3><ul><li>Programas de prevenção e saúde da mulher</li><li>Capacitação da rede de atenção, com resultados mensuráveis</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="faq">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="kicker">Perguntas</span>
+      <h2 class="narrow">O que reitores, gestores e educadores perguntam antes de decidir.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>O simulador substitui a prática com pacientes?<i></i></summary><p>Não. Ele prepara o profissional para essa prática. O treino acontece antes, com medida objetiva, para que o primeiro atendimento real já seja feito com segurança.</p></details>
+      <details><summary>O que vem incluído no Nazide Pressus?<i></i></summary><p>Simulador com sensores, óculos de realidade mista, software com casos clínicos, treinamento dos instrutores, garantia e manutenção de 12 meses.</p></details>
+      <details><summary>Como funciona a compra por uma instituição?<i></i></summary><p>Enviamos uma proposta formal com a documentação da empresa para o processo interno de aquisição da sua instituição. Antes, você pode agendar uma demonstração.</p></details>
+      <details><summary>A Nazide desenvolve simuladores sob medida?<i></i></summary><p>Sim. Desenvolvemos e fabricamos simuladores e soluções educacionais a partir da necessidade de cada instituição, do projeto à implantação.</p></details>
+      <details><summary>Quem está por trás da tecnologia?<i></i></summary><p>A Nazide Tech, empresa do Parque Tecnológico da Unifor, com projetos apoiados por FINEP e FUNCAP e patente depositada no INPI.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="contato">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="kicker">Contato</span>
+      <h2 style="margin-top:18px">Veja o Nazide Pressus funcionando na sua instituição.</h2>
+      <p class="lead" style="margin-top:18px">Agende uma demonstração ou peça uma proposta. Respondemos em até dois dias úteis.</p>
+      <div class="channels">
+        <span>E-mail · <a href="mailto:contato@nazidetech.com">contato@nazidetech.com</a></span>
+        <span>Instagram · <a href="https://instagram.com/nazidetech" target="_blank" rel="noopener">@nazidetech</a></span>
+        <span>Parque Tecnológico da Unifor · Fortaleza, Ceará</span>
+      </div>
+    </div>
+    <form class="reveal" action="mailto:contato@nazidetech.com" method="post" enctype="text/plain">
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+      <label>Instituição<input name="instituicao" required autocomplete="organization"></label>
+      <label>Tipo de instituição
+        <select name="tipo" required><option value="">Selecione</option><option>Universidade ou faculdade</option><option>Operadora de saúde ou hospital</option><option>Gestão pública</option><option>Clínica</option><option>Outro</option></select>
+      </label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Telefone / WhatsApp<input name="telefone" required autocomplete="tel"></label>
+      <label class="full">Interesse
+        <select name="interesse" required><option value="">Selecione</option><option>Demonstração do Nazide Pressus</option><option>Proposta / Parceiros Fundadores</option><option>Simulador sob medida</option></select>
+      </label>
+      <label class="full">Mensagem<textarea name="mensagem"></textarea></label>
+      <button class="btn btn-accent" type="submit">Enviar solicitação</button>
+      <p class="fine">Usamos seus dados apenas para responder a esta solicitação.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Nazide Tecnologia para Ensino em Saúde Ltda · CNPJ 49.893.841/0001-64</span>
+    <span><a href="#frentes">O que fazemos</a> · <a href="#pressus">Nazide Pressus</a> · <a href="#faq">Perguntas</a> · <a href="#contato">Contato</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><span>Nazide Pressus · Programa Parceiros Fundadores</span><a class="btn btn-accent" href="#contato">Agendar demonstração</a></div>
+
+<script>
+(function(){
+  var h=document.querySelector('header'),bar=document.getElementById('bar'),hero=document.querySelector('.hero');
+  function onScroll(){var y=scrollY,hh=hero.offsetHeight;bar.classList.toggle('show',y>hh*.9&&y<document.body.scrollHeight-innerHeight*1.6)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var b=document.querySelector('.burger'),l=document.getElementById('links');
+  b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);h.classList.add('solid')});
+  l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('scroll',function(){h.classList.toggle('shadow',scrollY>10)},{passive:true});
+  var proof=document.querySelector('.reveal-proof');
+  function count(el){var end=+el.dataset.count,suf=el.dataset.suffix||'',t0=null,d=1600;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;if(e.target===proof)proof.classList.add('in');if(e.target.dataset.count&&!reduce)count(e.target);io2.unobserve(e.target)})},{threshold:.4});
+    if(proof)io2.observe(proof);document.querySelectorAll('[data-count]').forEach(function(el){io2.observe(el)});
+  } else if(proof){proof.classList.add('in')}  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}
+  else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
